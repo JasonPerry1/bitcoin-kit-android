@@ -3,7 +3,6 @@ package bitcoin.wallet.kit.network
 import bitcoin.wallet.kit.blocks.validators.TestnetValidator
 import com.nhaarman.mockito_kotlin.any
 import com.nhaarman.mockito_kotlin.verify
-import com.nhaarman.mockito_kotlin.whenever
 import helpers.Fixtures
 import org.junit.Before
 import org.junit.Test
@@ -41,15 +40,4 @@ class TestNetTest {
         verify(validator).validate(any(), any())
     }
 
-    @Test
-    fun validate_difficultyTransitions() {
-        val block1 = Fixtures.checkpointBlock2
-        val blockPrev = block1.previousBlock!!
-
-        whenever(validator.isDifficultyTransitionEdge(block1.height)).thenReturn(true)
-
-        network.validateBlock(block1, blockPrev)
-
-        verify(validator).checkDifficultyTransitions(any())
-    }
 }
